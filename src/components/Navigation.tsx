@@ -14,25 +14,39 @@ export default function Navigation() {
   const pathname = usePathname();
   const isHome = pathname === "/";
 
+  const linkColor = isHome ? "#ffffff" : "#1C1208";
+  const bg = isHome ? "transparent" : "#F4EFE8";
+
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50"
-      style={{ backgroundColor: isHome ? "transparent" : "#ffffff" }}
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+        backgroundColor: bg,
+        borderBottom: isHome ? "none" : "1px solid #DDD5C8",
+      }}
     >
       <nav
-        className="flex items-center justify-between"
-        style={{ padding: "20px 40px" }}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "18px 40px",
+        }}
       >
         <Link
           href="/"
           style={{
-            fontSize: "11px",
-            letterSpacing: "0.15em",
+            fontSize: "13px",
+            letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: isHome ? "#ffffff" : "#1a1a1a",
+            color: linkColor,
             textDecoration: "none",
-            opacity: 1,
-            transition: "opacity 0.2s",
+            fontFamily: "var(--font-cormorant), serif",
+            fontWeight: 500,
           }}
         >
           ArkiSouth
@@ -41,7 +55,7 @@ export default function Navigation() {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "40px",
+            gap: "36px",
             listStyle: "none",
             margin: 0,
             padding: 0,
@@ -52,12 +66,12 @@ export default function Navigation() {
               <Link
                 href={link.href}
                 style={{
-                  fontSize: "11px",
-                  letterSpacing: "0.15em",
+                  fontSize: "10px",
+                  letterSpacing: "0.2em",
                   textTransform: "uppercase",
-                  color: isHome ? "#ffffff" : "#1a1a1a",
+                  color: linkColor,
                   textDecoration: "none",
-                  opacity: pathname.startsWith(link.href) ? 1 : 0.5,
+                  opacity: pathname.startsWith(link.href) ? 1 : 0.55,
                   transition: "opacity 0.2s",
                 }}
               >

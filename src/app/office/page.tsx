@@ -1,87 +1,143 @@
 export default function OfficePage() {
   return (
-    <div className="pt-20">
-      <div className="px-6 md:px-10 py-16 max-w-3xl">
-        {/* About */}
-        <section className="mb-16">
-          <h1 className="text-[11px] tracking-[0.15em] uppercase text-[#999] mb-8">
-            About
-          </h1>
-          <p className="text-[13px] leading-[2] text-[#1a1a1a] tracking-[0.02em]">
-            John Pawson is a British architect whose work is characterised by an
-            exploration of the themes of light, volume, structure, ritual and
-            landscape. Since establishing his practice in London in 1981, he has
-            worked across a wide range of scales and typologies — from private
-            houses and monasteries to hotels, galleries, a yacht and a light
-            installation for the Winter Olympics.
-          </p>
-          <p className="text-[13px] leading-[2] text-[#1a1a1a] tracking-[0.02em] mt-4">
-            His work has been widely recognised and published, and he is the
-            author of a number of books, including Minimum, John Pawson: Works,
-            Plain Space, A Visual Inventory and Anatomy of Minimum. He holds
-            Honorary Fellowships of the Royal Institute of British Architects and
-            the American Institute of Architects.
-          </p>
-        </section>
+    <div style={{ backgroundColor: "var(--cream)", minHeight: "100vh" }}>
+      {/* Hero — dark */}
+      <div
+        style={{
+          paddingTop: "120px",
+          paddingBottom: "60px",
+          paddingLeft: "40px",
+          paddingRight: "40px",
+          backgroundColor: "var(--espresso)",
+        }}
+      >
+        <p style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: "16px" }}>
+          Studio
+        </p>
+        <h1
+          style={{
+            fontFamily: "var(--font-cormorant), serif",
+            fontSize: "clamp(56px, 8vw, 100px)",
+            fontWeight: 300,
+            lineHeight: 0.9,
+            color: "var(--cream)",
+            letterSpacing: "-0.01em",
+            margin: 0,
+          }}
+        >
+          Office
+        </h1>
+      </div>
 
-        {/* Contact */}
-        <section className="mb-16">
-          <h2 className="text-[11px] tracking-[0.15em] uppercase text-[#999] mb-8">
-            Contact
-          </h2>
-          <div className="space-y-2">
-            <p className="text-[13px] tracking-[0.02em] text-[#1a1a1a]">
-              Unit B, 70–78 York Way
+      {/* Content */}
+      <div style={{ padding: "80px 40px", maxWidth: "1000px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px" }}>
+          {/* About */}
+          <section>
+            <p style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--warm-brown)", marginBottom: "24px" }}>
+              About
             </p>
-            <p className="text-[13px] tracking-[0.02em] text-[#1a1a1a]">
-              London N1 9AG
+            <p
+              style={{
+                fontFamily: "var(--font-cormorant), serif",
+                fontSize: "22px",
+                fontWeight: 400,
+                lineHeight: 1.6,
+                color: "var(--espresso)",
+                margin: "0 0 20px",
+              }}
+            >
+              ArkiSouth is an architecture and design practice whose work is
+              characterised by an exploration of light, volume, structure, and
+              landscape.
             </p>
-            <p className="text-[13px] tracking-[0.02em] text-[#1a1a1a] mt-4">
-              +44 (0)20 7837 2929
+            <p style={{ fontSize: "13px", lineHeight: 1.9, color: "var(--text-muted)" }}>
+              Since establishing the practice, the studio has worked across a
+              wide range of scales and typologies — from private residences and
+              cultural institutions to commercial interiors and product design.
+              Every project is approached with the same rigour: to distil
+              architecture to its essential elements.
+            </p>
+          </section>
+
+          {/* Contact */}
+          <section>
+            <p style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--warm-brown)", marginBottom: "24px" }}>
+              Contact
+            </p>
+            <div style={{ marginBottom: "32px" }}>
+              <p style={{ fontFamily: "var(--font-cormorant), serif", fontSize: "16px", color: "var(--espresso)", margin: "0 0 4px" }}>
+                123 Studio Street
+              </p>
+              <p style={{ fontFamily: "var(--font-cormorant), serif", fontSize: "16px", color: "var(--espresso)", margin: "0 0 4px" }}>
+                Makati City, Philippines
+              </p>
+              <p style={{ fontFamily: "var(--font-cormorant), serif", fontSize: "16px", color: "var(--espresso)", margin: "0 0 16px" }}>
+                1226
+              </p>
+              <a
+                href="tel:+63000000000"
+                style={{ display: "block", fontSize: "13px", color: "var(--text-muted)", textDecoration: "none", marginBottom: "6px" }}
+              >
+                +63 (0) 000 000 0000
+              </a>
+              <a
+                href="mailto:hello@arkisouth.com"
+                style={{ display: "block", fontSize: "13px", color: "var(--text-muted)", textDecoration: "none", borderBottom: "1px solid var(--border)", paddingBottom: "2px", width: "fit-content" }}
+              >
+                hello@arkisouth.com
+              </a>
+            </div>
+
+            <p style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--warm-brown)", marginBottom: "16px" }}>
+              Press
             </p>
             <a
-              href="mailto:info@johnpawson.com"
-              className="block text-[13px] tracking-[0.02em] text-[#1a1a1a] hover:opacity-60 transition-opacity"
+              href="mailto:press@arkisouth.com"
+              style={{ fontSize: "13px", color: "var(--text-muted)", textDecoration: "none", borderBottom: "1px solid var(--border)", paddingBottom: "2px" }}
             >
-              info@johnpawson.com
+              press@arkisouth.com
             </a>
-          </div>
-        </section>
+          </section>
+        </div>
 
-        {/* Press */}
-        <section className="mb-16">
-          <h2 className="text-[11px] tracking-[0.15em] uppercase text-[#999] mb-8">
-            Press
-          </h2>
-          <p className="text-[13px] tracking-[0.02em] text-[#1a1a1a]">
-            For press enquiries please contact:
-          </p>
-          <a
-            href="mailto:press@johnpawson.com"
-            className="block text-[13px] tracking-[0.02em] text-[#1a1a1a] mt-2 hover:opacity-60 transition-opacity"
-          >
-            press@johnpawson.com
-          </a>
-        </section>
+        {/* Divider */}
+        <div style={{ height: "1px", backgroundColor: "var(--border)", margin: "80px 0" }} />
 
         {/* Publications */}
         <section>
-          <h2 className="text-[11px] tracking-[0.15em] uppercase text-[#999] mb-8">
+          <p style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--warm-brown)", marginBottom: "40px" }}>
             Publications
-          </h2>
-          <ul className="space-y-4">
+          </p>
+          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {[
               { title: "Anatomy of Minimum", year: "2019", publisher: "Phaidon" },
               { title: "A Visual Inventory", year: "2012", publisher: "Phaidon" },
               { title: "Plain Space", year: "2010", publisher: "Phaidon" },
-              { title: "John Pawson: Works", year: "2000", publisher: "Phaidon" },
+              { title: "Works", year: "2000", publisher: "Phaidon" },
               { title: "Minimum", year: "1996", publisher: "Phaidon" },
             ].map((pub) => (
-              <li key={pub.title} className="flex items-baseline justify-between border-b border-[#e8e8e8] pb-4">
-                <span className="text-[13px] tracking-[0.02em] text-[#1a1a1a]">
+              <li
+                key={pub.title}
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  justifyContent: "space-between",
+                  borderBottom: "1px solid var(--border)",
+                  padding: "20px 0",
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: "var(--font-cormorant), serif",
+                    fontSize: "22px",
+                    fontWeight: 400,
+                    color: "var(--espresso)",
+                  }}
+                >
                   {pub.title}
                 </span>
-                <span className="text-[11px] tracking-[0.05em] text-[#999]">
+                <span style={{ fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--text-muted)" }}>
                   {pub.publisher}, {pub.year}
                 </span>
               </li>

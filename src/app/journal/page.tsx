@@ -2,87 +2,134 @@ import Image from "next/image";
 import Link from "next/link";
 import { journalEntries } from "@/lib/data";
 
-const allTags = [
-  "abbey", "atmosphere", "barragan", "cistercian", "colour",
-  "france", "light", "mexico", "mies van der rohe", "modernism",
-  "monastery", "photography", "philosophy", "silence", "visual inventory",
-];
-
 export default function JournalPage() {
+  const hero = journalEntries[0];
+  const rest = journalEntries.slice(1);
+
   return (
-    <div className="pt-20">
-      <div className="flex">
-        {/* Sidebar */}
-        <aside className="hidden lg:block w-48 flex-shrink-0 px-10 py-10 border-r border-[#e8e8e8]">
-          <p className="text-[10px] tracking-[0.15em] uppercase text-[#999] mb-4">Tags</p>
-          <ul className="space-y-2">
-            {allTags.map((tag) => (
-              <li key={tag}>
-                <button className="text-[11px] tracking-[0.05em] text-[#999] hover:text-[#1a1a1a] transition-colors lowercase">
-                  {tag}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </aside>
+    <div style={{ backgroundColor: "var(--cream)" }}>
 
-        {/* Main content */}
-        <div className="flex-1 px-6 md:px-10 py-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12 max-w-4xl">
-            {journalEntries.map((entry) => (
-              <Link
-                key={entry.id}
-                href={`/journal/${entry.id}`}
-                className="group block"
-              >
-                <div className="relative overflow-hidden bg-[#f4f4f4] aspect-[3/2]">
-                  <Image
-                    src={entry.image}
-                    alt={entry.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                  />
-                </div>
-                <div className="mt-4">
-                  <p className="text-[10px] tracking-[0.15em] uppercase text-[#999] mb-1">
-                    {entry.month} {entry.year}
-                  </p>
-                  <h2 className="text-[13px] tracking-[0.05em] font-normal text-[#1a1a1a] group-hover:opacity-60 transition-opacity">
-                    {entry.title}
-                  </h2>
-                  <p className="text-[11px] leading-relaxed text-[#888] mt-2 line-clamp-3">
-                    {entry.excerpt}
-                  </p>
-                  <span className="inline-block mt-3 text-[10px] tracking-[0.15em] uppercase text-[#1a1a1a] border-b border-[#1a1a1a] pb-px group-hover:opacity-60 transition-opacity">
-                    Read more
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          {/* Pagination */}
-          <div className="mt-16 flex items-center gap-2">
-            {Array.from({ length: 6 }, (_, i) => i + 1).map((page) => (
-              <button
-                key={page}
-                className={`text-[11px] tracking-[0.1em] w-7 h-7 flex items-center justify-center transition-colors ${
-                  page === 1
-                    ? "text-[#1a1a1a]"
-                    : "text-[#999] hover:text-[#1a1a1a]"
-                }`}
-              >
-                {page}
-              </button>
-            ))}
-            <span className="text-[#999] text-[11px] ml-1">...</span>
-            <button className="text-[11px] tracking-[0.1em] text-[#999] hover:text-[#1a1a1a]">
-              31
-            </button>
+      {/* Hero — full viewport */}
+      {hero && (
+        <div style={{ position: "relative", height: "100vh", overflow: "hidden", backgroundColor: "var(--espresso)" }}>
+          <Image
+            src={hero.image}
+            alt={hero.title}
+            fill
+            style={{ objectFit: "cover", opacity: 0.6 }}
+            priority
+            sizes="100vw"
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "linear-gradient(to top, rgba(28,18,8,0.9) 0%, transparent 55%)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "flex-end",
+              padding: "80px 48px",
+            }}
+          >
+            <p style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "rgba(255,255,255,0.45)", margin: "0 0 12px" }}>
+              {hero.month} {hero.year}
+            </p>
+            <h1
+              style={{
+                fontFamily: "var(--font-cormorant), serif",
+                fontSize: "clamp(40px, 6vw, 80px)",
+                fontWeight: 300,
+                lineHeight: 0.95,
+                color: "var(--cream)",
+                margin: "0 0 20px",
+                maxWidth: "700px",
+                textTransform: "uppercase",
+              }}
+            >
+              {hero.title}
+            </h1>
+            <p style={{ fontSize: "13px", lineHeight: 1.8, color: "rgba(242,235,224,0.65)", maxWidth: "480px", margin: "0 0 28px" }}>
+              {hero.excerpt}
+            </p>
+            <Link
+              href={`/journal/${hero.id}`}
+              style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--cream)", textDecoration: "none", borderBottom: "1px solid rgba(242,235,224,0.5)", paddingBottom: "2px", width: "fit-content" }}
+            >
+              Read more →
+            </Link>
           </div>
         </div>
-      </div>
+      )}
+
+      {/* Editorial pairs */}
+      {rest.map((entry, i) => {
+        const isEven = i % 2 === 0;
+        return (
+          <div
+            key={entry.id}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              minHeight: "580px",
+              backgroundColor: isEven ? "var(--cream)" : "var(--terracotta)",
+            }}
+          >
+            {isEven ? (
+              <>
+                {/* Big image left */}
+                <Link href={`/journal/${entry.id}`} style={{ textDecoration: "none", overflow: "hidden", display: "block" }} className="split-card">
+                  <div style={{ position: "relative", width: "100%", height: "100%", minHeight: "580px" }}>
+                    <Image src={entry.image} alt={entry.title} fill style={{ objectFit: "cover", transition: "transform 0.8s ease" }} sizes="50vw" className="split-img" />
+                  </div>
+                </Link>
+                {/* Text right */}
+                <div style={{ padding: "80px 56px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                  <p style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--warm-brown)", margin: "0 0 20px" }}>
+                    {entry.month} {entry.year}
+                  </p>
+                  <h2 style={{ fontFamily: "var(--font-cormorant), serif", fontSize: "clamp(28px, 3.5vw, 46px)", fontWeight: 400, lineHeight: 1.05, color: "var(--espresso)", margin: "0 0 20px", textTransform: "uppercase" }}>
+                    {entry.title}
+                  </h2>
+                  <p style={{ fontSize: "12px", lineHeight: 1.9, color: "var(--text-muted)", margin: "0 0 28px", maxWidth: "340px" }}>
+                    {entry.excerpt.substring(0, 120)}…
+                  </p>
+                  <Link href={`/journal/${entry.id}`} style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--espresso)", textDecoration: "none", borderBottom: "1px solid var(--espresso)", paddingBottom: "2px", width: "fit-content" }}>
+                    Read more →
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                {/* Text left on terracotta */}
+                <div style={{ padding: "80px 56px", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+                  <p style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "rgba(242,235,224,0.45)", margin: "0 0 20px" }}>
+                    {entry.month} {entry.year}
+                  </p>
+                  <h2 style={{ fontFamily: "var(--font-cormorant), serif", fontSize: "clamp(28px, 3.5vw, 50px)", fontWeight: 300, lineHeight: 1.0, color: "var(--cream)", margin: "0 0 20px", textTransform: "uppercase" }}>
+                    {entry.title}
+                  </h2>
+                  <p style={{ fontSize: "12px", lineHeight: 1.9, color: "rgba(242,235,224,0.65)", margin: "0 0 28px", maxWidth: "320px" }}>
+                    {entry.excerpt.substring(0, 120)}…
+                  </p>
+                  <Link href={`/journal/${entry.id}`} style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--cream)", textDecoration: "none", borderBottom: "1px solid rgba(242,235,224,0.5)", paddingBottom: "2px", width: "fit-content" }}>
+                    Read more →
+                  </Link>
+                </div>
+                {/* Big image right */}
+                <Link href={`/journal/${entry.id}`} style={{ textDecoration: "none", overflow: "hidden", display: "block" }} className="split-card">
+                  <div style={{ position: "relative", width: "100%", height: "100%", minHeight: "580px" }}>
+                    <Image src={entry.image} alt={entry.title} fill style={{ objectFit: "cover", transition: "transform 0.8s ease" }} sizes="50vw" className="split-img" />
+                  </div>
+                </Link>
+              </>
+            )}
+          </div>
+        );
+      })}
+
+      <style>{`
+        .split-card:hover .split-img { transform: scale(1.04); }
+      `}</style>
     </div>
   );
 }

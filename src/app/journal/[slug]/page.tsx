@@ -17,55 +17,96 @@ export default async function JournalEntryPage({
   if (!entry) notFound();
 
   return (
-    <div className="pt-20">
-      <div className="px-6 md:px-10 py-10 max-w-2xl">
-        <div className="flex items-center gap-3 mb-8">
+    <div style={{ backgroundColor: "var(--cream)", minHeight: "100vh" }}>
+      {/* Hero */}
+      <div style={{ position: "relative", height: "60vh", backgroundColor: "var(--espresso)" }}>
+        <Image
+          src={entry.image}
+          alt={entry.title}
+          fill
+          style={{ objectFit: "cover", opacity: 0.6 }}
+          priority
+          sizes="100vw"
+        />
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(to top, rgba(28,18,8,0.85) 0%, transparent 60%)",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "flex-end",
+            padding: "48px",
+          }}
+        >
           <Link
             href="/journal"
-            className="text-[11px] tracking-[0.15em] uppercase text-[#999] hover:text-[#1a1a1a] transition-colors"
+            style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "rgba(255,255,255,0.5)", textDecoration: "none", marginBottom: "16px" }}
           >
-            Journal
+            ← Journal
           </Link>
-          <span className="text-[#ccc]">/</span>
-          <span className="text-[11px] tracking-[0.15em] uppercase text-[#1a1a1a]">
+          <p style={{ fontSize: "9px", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.5)", margin: "0 0 10px" }}>
+            {entry.date}
+          </p>
+          <h1
+            style={{
+              fontFamily: "var(--font-cormorant), serif",
+              fontSize: "clamp(36px, 5vw, 64px)",
+              fontWeight: 300,
+              color: "#fff",
+              margin: 0,
+              lineHeight: 1,
+              maxWidth: "700px",
+            }}
+          >
             {entry.title}
-          </span>
+          </h1>
         </div>
+      </div>
 
-        <p className="text-[10px] tracking-[0.15em] uppercase text-[#999] mb-4">
-          {entry.date}
-        </p>
-        <h1 className="text-[22px] tracking-[0.05em] font-normal text-[#1a1a1a] mb-8">
-          {entry.title}
-        </h1>
-
-        <div className="relative w-full aspect-[3/2] bg-[#f4f4f4] mb-10">
-          <Image
-            src={entry.image}
-            alt={entry.title}
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 768px) 100vw, 672px"
-          />
-        </div>
-
-        <p className="text-[13px] leading-[2.2] text-[#555] tracking-[0.02em]">
+      {/* Article body */}
+      <div style={{ padding: "80px 40px", maxWidth: "760px" }}>
+        <p
+          style={{
+            fontFamily: "var(--font-cormorant), serif",
+            fontSize: "26px",
+            fontWeight: 400,
+            lineHeight: 1.65,
+            color: "var(--espresso)",
+            marginBottom: "40px",
+          }}
+        >
           {entry.excerpt}
         </p>
-        <p className="text-[13px] leading-[2.2] text-[#555] tracking-[0.02em] mt-6">
+        <div style={{ height: "1px", backgroundColor: "var(--border)", marginBottom: "40px" }} />
+        <p style={{ fontSize: "14px", lineHeight: 2, color: "var(--text-muted)", marginBottom: "24px" }}>
           There is a quality of silence in spaces that have been stripped of all
           that is superfluous — a silence that is not merely the absence of sound
-          but a positive presence in its own right. This is what I have always
-          sought in architecture: spaces that allow people to experience that
-          quality of stillness.
+          but a positive presence in its own right. This is what architecture at
+          its best can offer: spaces that allow people to experience that quality
+          of stillness, and to feel its effect on both mind and body.
+        </p>
+        <p style={{ fontSize: "14px", lineHeight: 2, color: "var(--text-muted)" }}>
+          The relationship between architecture and experience is ultimately
+          personal — each visitor brings their own history and sensibility to any
+          space. What the architect can control is the framework: the proportions,
+          the quality of light, the choice of materials, and the sequence of
+          spaces. Beyond that, the architecture must speak for itself.
         </p>
 
-        <div className="mt-10 flex flex-wrap gap-2">
+        {/* Tags */}
+        <div style={{ marginTop: "48px", display: "flex", flexWrap: "wrap", gap: "8px" }}>
           {entry.tags.map((tag) => (
             <span
               key={tag}
-              className="text-[10px] tracking-[0.1em] uppercase text-[#999] border border-[#e8e8e8] px-3 py-1"
+              style={{
+                fontSize: "9px",
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                color: "var(--text-muted)",
+                border: "1px solid var(--border)",
+                padding: "5px 12px",
+              }}
             >
               {tag}
             </span>
